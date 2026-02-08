@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mikayla Seli Agbenyo</title>
+  <meta name="description" content="A custom Valentine page for Mikayla Seli Agbenyo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #ffe9dc;
+      --bg-2: #ffd4c4;
+      --bg-3: #ffe7f0;
+      --text: #2b1f1a;
+      --accent: #df3b55;
+      --accent-dark: #b92f45;
+      --card: rgba(255, 255, 255, 0.62);
+      --yes: #1f8f61;
+      --yes-dark: #166a47;
+      --no: #f3f1ee;
+      --shadow: 0 20px 45px rgba(111, 30, 37, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, var(--bg-3) 0%, transparent 55%),
+        radial-gradient(900px 500px at 90% 90%, #ffd7cc 0%, transparent 60%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      overflow: hidden;
+      padding: 1.2rem;
+    }
+
+    .shape {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: 0.5;
+      z-index: 0;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .shape.one {
+      width: 220px;
+      height: 220px;
+      background: #ffc7b6;
+      top: -50px;
+      left: -50px;
+    }
+
+    .shape.two {
+      width: 190px;
+      height: 190px;
+      background: #ffb8cb;
+      bottom: -45px;
+      right: -45px;
+      animation-delay: 1s;
+    }
+
+    .shape.three {
+      width: 120px;
+      height: 120px;
+      background: #ffd7a5;
+      bottom: 8%;
+      left: 7%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 620px);
+      min-height: 460px;
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: clamp(1.4rem, 2vw, 2.1rem);
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      padding: clamp(1.4rem, 2vw, 2.1rem);
+      display: grid;
+      place-content: center;
+      gap: 0.9rem;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+      transform: translateY(6px) scale(0.99);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .screen.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    h1,
+    h2 {
+      font-family: "Fraunces", serif;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3.3vw, 2.35rem);
+    }
+
+    p {
+      margin: 0;
+      font-size: clamp(0.98rem, 2vw, 1.08rem);
+    }
+
+    .name {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .heart {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.16);
+      }
+    }
+
+    .cta,
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .cta {
+      justify-self: center;
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      padding: 0.9rem 1.35rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(185, 47, 69, 0.35);
+    }
+
+    .cta:hover,
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .actions {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      position: absolute;
+      min-width: 116px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+    }
+
+    #yesBtn {
+      left: 30%;
+      bottom: 14px;
+      background: var(--yes);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(31, 143, 97, 0.28);
+    }
+
+    #noBtn {
+      right: 22%;
+      top: 18px;
+      background: var(--no);
+      color: #7a4d4d;
+      border: 1px solid #ebd6d6;
+    }
+
+    .mini {
+      font-size: 0.92rem;
+      color: #5a4840;
+    }
+
+    .yes-note {
+      color: var(--yes-dark);
+      font-weight: 600;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      top: -20px;
+      animation: drop linear forwards;
+    }
+
+    @keyframes drop {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        min-height: 500px;
+      }
+
+      .actions {
+        height: 190px;
+      }
+
+      #yesBtn {
+        left: 18%;
+      }
+
+      #noBtn {
+        right: 10%;
+      }
+
+      .name {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shape one"></div>
+  <div class="shape two"></div>
+  <div class="shape three"></div>
+
+  <main class="card" aria-live="polite">
+    <section class="screen active" id="introScreen">
+      <h1>Hey <span class="name">Mikayla Seli Agbenyo</span>...</h1>
+      <p>I made this little page just for you, because you deserve something thoughtful.</p>
+      <div class="heart" aria-hidden="true">&#10084;&#65039;</div>
+      <button class="cta" id="startBtn" type="button">Open My Question</button>
+    </section>
+
+    <section class="screen" id="questionScreen">
+      <h2>Will you be my Valentine?</h2>
+      <p class="mini">No pressure... but my heart might do backflips if you say yes.</p>
+      <div class="actions" id="actionsBox">
+        <button class="btn" id="yesBtn" type="button">Yes, of course!</button>
+        <button class="btn" id="noBtn" type="button" aria-label="No">No</button>
+      </div>
+    </section>
+
+    <section class="screen" id="yesScreen">
+      <h2>YOU said YES!</h2>
+      <p class="yes-note">Mikayla, you just made this day unforgettable.</p>
+      <button class="cta" id="againBtn" type="button">Replay</button>
+    </section>
+  </main>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const intro = document.getElementById("introScreen");
+    const question = document.getElementById("questionScreen");
+    const yes = document.getElementById("yesScreen");
+
+    const startBtn = document.getElementById("startBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const againBtn = document.getElementById("againBtn");
+    const confettiWrap = document.getElementById("confetti");
+    const actionsBox = document.getElementById("actionsBox");
+
+    const colors = ["#ff5f7e", "#f7a072", "#f9d65c", "#56c596", "#7ca6ff", "#ff84b7"];
+
+    function showScreen(activeEl) {
+      [intro, question, yes].forEach((el) => el.classList.remove("active"));
+      activeEl.classList.add("active");
+    }
+
+    function launchConfetti(total = 85) {
+      confettiWrap.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < total; i += 1) {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+        dot.style.animationDuration = `${2.5 + Math.random() * 2.2}s`;
+        dot.style.animationDelay = `${Math.random() * 0.8}s`;
+        dot.style.transform = `translateX(${Math.random() * 45 - 22}px)`;
+        fragment.appendChild(dot);
+      }
+
+      confettiWrap.appendChild(fragment);
+      setTimeout(() => {
+        confettiWrap.innerHTML = "";
+      }, 5600);
+    }
+
+    function moveNoButton() {
+      const boxRect = actionsBox.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = boxRect.width - btnRect.width;
+      const maxY = boxRect.height - btnRect.height;
+
+      const x = Math.max(0, Math.random() * maxX);
+      const y = Math.max(0, Math.random() * maxY);
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.right = "auto";
+      noBtn.style.bottom = "auto";
+    }
+
+    function resetButtons() {
+      yesBtn.style.left = "30%";
+      yesBtn.style.bottom = "14px";
+      noBtn.style.right = window.innerWidth <= 600 ? "10%" : "22%";
+      noBtn.style.top = "18px";
+      noBtn.style.left = "auto";
+      noBtn.style.bottom = "auto";
+    }
+
+    startBtn.addEventListener("click", () => {
+      showScreen(question);
+    });
+
+    ["mouseenter", "touchstart", "click"].forEach((evt) => {
+      noBtn.addEventListener(evt, (e) => {
+        e.preventDefault();
+        moveNoButton();
+      });
+    });
+
+    yesBtn.addEventListener("click", () => {
+      showScreen(yes);
+      launchConfetti();
+    });
+
+    againBtn.addEventListener("click", () => {
+      showScreen(intro);
+      resetButtons();
+    });
+
+    window.addEventListener("resize", resetButtons);
+  </script>
+</body>
+</html>
